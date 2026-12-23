@@ -1,9 +1,33 @@
 # Логи
 logs
 *.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
 
-# Референс и локальные образцы (не источник правды)
-temp/
+# Каталоги зависимостей `Node.js`
+node_modules
+
+# Каталоги результата сборки
+dist
+dist-ssr
+
+# Кэш и артефакты сборки
+.cache
+# Vite pre-bundle (см. vite.config.ts `cacheDir`)
+.vite
+
+# Покрытие тестов
+coverage
+
+# Playwright E2E
+playwright-report/
+test-results/
+
+# WebDriver (Windows: `msedgedriver-tool` кладёт драйвер в cwd репозитория)
+msedgedriver.exe
 
 # Каталоги и файлы редакторов
 # .vscode/*
@@ -19,7 +43,12 @@ temp/
 # Временные файлы
 *.~
 .git-commit-msg.txt
+temp/
 
-# Конфиденциальные файлы
+# Конфиденциальные файлы и переменные окружения
 /.env
 *.local
+
+# GComp backups
+*.ert.bak_*
+

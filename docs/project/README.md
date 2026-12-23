@@ -1,26 +1,39 @@
-> **Правила для ИИ:** контекст и точка входа по этому репозиторию
+> **Правила для ИИ:** поведение ассистента — [`AGENTS.md`](../../AGENTS.md). **Продукт и toolchain** — OpenSpec (единственный источник правды).
 
 # Документация проекта (`docs/project/`)
 
-Перед работой над модулем читать этот файл и документы, на которые он ссылается. Поведение ассистента (язык, подтверждение, Memory Bank) — в корневом [`AGENTS.md`](../../AGENTS.md).
+Краткие указатели; нормативные требования живут в OpenSpec.
 
-## О репозитории
+## Активная разработка
 
-**1c-export** — исходники **внешней обработки или отчёта** для **1С:Предприятие 7.7** (файл `.ERT` в конфигураторе). В репозитории хранится **текст модуля** в `src/`; перенос в 1С выполняется **вручную** (копирование из редактора в конфигуратор). Источник правды по поведению — проверка в рабочей базе 1С.
+Change **universal-export**:
 
-- **Сборки Node/npm в репозитории нет** — нет `package.json`, автотестов и CI по умолчанию.
-- **Кодировка исходников:** Windows-1251 (см. [ert-workflow.md](ert-workflow.md), `src/.editorconfig`).
+- План: [`openspec/changes/universal-export/proposal.md`](../../openspec/changes/universal-export/proposal.md)
+- Требования (delta): [`openspec/changes/universal-export/specs/`](../../openspec/changes/universal-export/specs/)
+- Дизайн: [`openspec/changes/universal-export/design.md`](../../openspec/changes/universal-export/design.md)
+- Задачи: [`openspec/changes/universal-export/tasks.md`](../../openspec/changes/universal-export/tasks.md)
 
-## Когда что читать
+## После archive (main specs)
 
-| Задача                                     | Документ                                     |
-| ------------------------------------------ | -------------------------------------------- |
-| Каталоги, `src/`, `temp/`, версионирование | [project-structure.md](project-structure.md) |
-| Язык 1С 7.7, соглашения, приёмка           | [tech-stack.md](tech-stack.md)               |
-| Копирование в 1С, кодировка, чеклист       | [ert-workflow.md](ert-workflow.md)           |
+| Тема                 | Capability                                  |
+| -------------------- | ------------------------------------------- |
+| Каталоги репозитория | `openspec/specs/project-layout/spec.md`     |
+| Сборка и `.ert`      | `openspec/specs/build-and-deploy/spec.md`   |
+| Платформа 7.7        | `openspec/specs/platform-1c77/spec.md`      |
+| Метаданные           | `openspec/specs/metadata-discovery/spec.md` |
+| Форма                | `openspec/specs/ui-main-form/spec.md`       |
+| Движок               | `openspec/specs/export-engine/spec.md`      |
+| CSV                  | `openspec/specs/sink-csv/spec.md`           |
+| Журнал работы        | `openspec/specs/runtime-log/spec.md`        |
+| Прогресс             | `openspec/specs/progress-feedback/spec.md`  |
+
+## Быстрые команды
+
+- `pnpm run build` — форма + модуль (dist) + `dist/1c-export.ert`
+- Путь GComp: [`config/toolchain.json`](../../config/toolchain.json)
 
 ## Чеклист для ИИ перед изменением модуля
 
-- [ ] Прочитаны релевантные разделы `tech-stack.md` и при переносе в 1С — `ert-workflow.md`.
-- [ ] Правки только в `src/` (и в docs по запросу); бинарные `.ERT` в `temp/` не редактировать как источник.
-- [ ] После BUILD — ручная проверка в 1С (см. `tech-stack.md`); **не** добавлять файлы в git без явного указания пользователя.
+- [ ] Прочитаны релевантные delta/main specs в OpenSpec для задачи.
+- [ ] Правки модуля — в `src/1c-export/fragments/`; форма — в `spec/form/main.yaml`.
+- [ ] После сборки — проверка в 1С; git — только по явному указанию пользователя.

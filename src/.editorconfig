@@ -1,7 +1,7 @@
-# Кодировка исходников модуля для 1С 7.7 (ручной перенос в ERT)
+# Исходники модуля 1c-export (GComp 3: UTF-8 для .1s в репозитории)
 root = true
 
 [*]
-charset = cp1251
+charset = utf-8
 end_of_line = lf
 insert_final_newline = true

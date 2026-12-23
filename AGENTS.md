@@ -4,7 +4,7 @@
 
 ## Контекст репозитория
 
-Перед работой над модулем (код в `src/`, документация, Memory Bank) **прочитать точку входа проекта:** [docs/project/README.md](docs/project/README.md) и следовать указанным там документам.
+Перед работой над модулем (код в `src/`, документация, Memory Bank) **прочитать точку входа проекта:** [docs/project/README.md](docs/project/README.md) (указатели на **OpenSpec** — единственный источник правды по продукту и toolchain) и следовать указанным там документам.
 
 Общие правила репозитория (Git, Memory Bank, markdown, среда): [docs/common/](docs/common/).
 
