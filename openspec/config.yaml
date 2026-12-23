@@ -1,0 +1,27 @@
+schema: spec-driven
+
+context: |
+  Журнал change: openspec/changes/<имя>/journal.md (explore, propose, review).
+  Структура journal: Journal, Фаза, Обновлено (YYYY-MM-DD), Цель, Решения (актуальные), Открытые вопросы, Вне scope, Заметки.
+  Устаревшее из journal удалять; отменённое решение убрать из Решения; закрытый вопрос убрать из Открытые вопросы.
+  Нет папки change — предложить openspec new change <kebab-name>, создать journal.md с Целью.
+  После явного подтверждения пользователя — в том же ответе обновить journal.md; не копировать весь диалог.
+  Перед длинным ответом при активном change — сначала journal.md, затем кратко в чате.
+  Новый чат: сначала journal.md и openspec status --change <имя>; не опираться на summary старого чата.
+  При расхождении journal и specs/ источник правды — specs/.
+  На apply и после: journal не читать и не обновлять; прогресс реализации только в tasks.md (чекбоксы).
+
+  Планирование: внешняя обработка/отчёт 1С 7.7; код только в src/; перенос в .ERT вручную; приёмка в рабочей базе 1С (docs/project/). Не закладывать npm, CI и автотесты без явного запроса.
+
+rules:
+  proposal:
+    - Перед созданием или правкой proposal.md прочитать journal.md того же change.
+    - После proposal.md обновить journal (Фаза propose), убрать отвергнутые гипотезы.
+  specs:
+    - Перед delta-спеками прочитать journal.md и proposal.md.
+    - После specs/ синхронизировать journal; детали — «см. specs/».
+  design:
+    - Перед design.md прочитать journal.md; после записи обновить journal.
+  tasks:
+    - Перед tasks.md прочитать journal.md и specs/.
+    - После tasks.md: Фаза review в journal; не противоречить specs/ и tasks.md перед apply.
