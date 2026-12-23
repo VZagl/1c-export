@@ -16,6 +16,8 @@
 - Разработка модуля: фрагменты `src/1c-export/fragments/` → сборка в `dist/`; форма: `spec/form/main.yaml` → `ert-src/1c-export/Форма.yaml`; **GComp** собирает `dist/1c-export.ert`.
 - Путь к GComp — **только** `config/toolchain.json` (`gcompExe`).
 - GComp 3: YAML/UTF-8 для формы и дерева `ert-src/`; bootstrap из `Uni_print_spr.ERT`.
+- Содержимое `ert-src/1c-export/` после bootstrap — **временное** (код/форма УПС); после первой рабочей сборки **1c-export** наследие УПС **удаляется** из дерева (см. tasks 4.3). Эталон остаётся только в `temp/`.
+- `pnpm run unpack:reference` перезаписывает `ert-src` эталоном — не запускать поверх готового продукта без намерения откатиться.
 - `pnpm` — фасад команд сборки.
 
 ## Открытые вопросы

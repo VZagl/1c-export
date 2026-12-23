@@ -21,6 +21,7 @@
 
 - [ ] 4.1 Реализовать фрагменты по слоям (logging, progress, metadata, engine, csv); добавить маркер `// 1c-export:assembled` в `00-header.1s`.
 - [ ] 4.2 Включить копирование модуля из `dist/` в `ert-src` при `build:ert`; проверить `pnpm run build` и синтаксический контроль в 1С.
+- [ ] 4.3 После первой рабочей сборки 1c-export убрать наследие bootstrap `Uni_print_spr` из `ert-src/1c-export/` (модуль и форма УПС, `PictureGallery/`, лишний `Таблица.mxl` при отсутствии печати); оставить только артефакты, нужные GComp и спеке; проверить `pnpm run build` и что в `.ert` нет поведения УПС.
 
 ## 5. Runtime-журнал и прогресс
 
