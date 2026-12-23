@@ -1,0 +1,25 @@
+# Логи
+logs
+*.log
+
+# Референс и локальные образцы (не источник правды)
+temp/
+
+# Каталоги и файлы редакторов
+# .vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Временные файлы
+*.~
+.git-commit-msg.txt
+
+# Конфиденциальные файлы
+/.env
+*.local

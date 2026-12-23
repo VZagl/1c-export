@@ -1,0 +1,7 @@
+# Кодировка исходников модуля для 1С 7.7 (ручной перенос в ERT)
+root = true
+
+[*]
+charset = cp1251
+end_of_line = lf
+insert_final_newline = true

@@ -1,0 +1,11 @@
+---
+alwaysApply: true
+---
+
+Правила оформления сообщений коммита — [git-commit-description.md](../../docs/common/git-commit-description.md#commit-format). Формировать сообщение по реальным staged-файлам.
+
+Правила работы с Git (branching, rebase, merge, hooks) — [git-workflow.md](../../docs/common/git-workflow.md#feature-branch-workflow).
+
+## Staging (индекс)
+
+Правила staging, коммитов без явного запроса и работы с индексом — [AGENTS.md → Staging](../../AGENTS.md#staging-index).
