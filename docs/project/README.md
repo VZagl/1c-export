@@ -36,4 +36,5 @@ Change **universal-export**:
 
 - [ ] Прочитаны релевантные delta/main specs в OpenSpec для задачи.
 - [ ] Правки модуля — в `src/1c-export/fragments/`; форма — в `spec/form/main.yaml`.
+- [ ] Порядок фрагментов в `manifest.txt`: объявления процедур/функций **выше** первого вызова в склеенном модуле (7.7; проверяет `pnpm run build:module` → `check:module-order`). См. OpenSpec **platform-1c77**.
 - [ ] После сборки — проверка в 1С; git — только по явному указанию пользователя.

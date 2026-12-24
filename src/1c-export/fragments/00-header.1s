@@ -1,3 +1,2 @@
-// 1c-export — универсальная выгрузка данных 1С 7.7
-// До apply используется модуль из ert-src (bootstrap Uni_print_spr).
-// После реализации: добавьте фрагменты в manifest и маркер // 1c-export:assembled в этот файл.
+// 1c-export:assembled
+// Универсальная выгрузка данных 1С 7.7 — собранный модуль из src/1c-export/fragments/

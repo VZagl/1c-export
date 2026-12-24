@@ -26,12 +26,17 @@
 
 ### Requirement: Module assembly step
 
-Команда `pnpm run build:module` MUST склеивать фрагменты по `manifest.txt` в `dist/1c-export.МодульФормы.1s`.
+Команда `pnpm run build:module` MUST склеивать фрагменты по `manifest.txt` в `dist/1c-export.МодульФормы.1s` и MUST проверять порядок объявления процедур/функций 7.7 (см. **platform-1c77** — module procedure declaration order).
 
 #### Scenario: Module artifact for review
 
 - **WHEN** выполняется `pnpm run build:module`
 - **THEN** в `dist/` появляется единый текст модуля для просмотра и последующей подстановки в `ert-src`
+
+#### Scenario: Forward procedure call fails build
+
+- **WHEN** в склеенном модуле вызов пользовательской процедуры/функции стоит выше её объявления
+- **THEN** `build:module` завершается с ненулевым кодом и текстом `check:module-order`
 
 ### Requirement: GComp compile step
 

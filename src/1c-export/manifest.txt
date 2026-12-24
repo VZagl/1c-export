@@ -1,2 +1,8 @@
 # Порядок склейки модуля 1c-export (один файл на строку)
 00-header.1s
+01-vars.1s
+10-log-debug.1s
+15-form-shell.1s
+16-screens.1s
+20-metadata-spike.1s
+90-events.1s

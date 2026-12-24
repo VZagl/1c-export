@@ -1,0 +1,13 @@
+---
+description: Модуль формы 1С 7.7 — фрагменты, manifest, ограничения платформы
+globs: src/**/*.1s,src/**/manifest.txt
+alwaysApply: false
+---
+
+При правках `src/1c-export/fragments/` и `manifest.txt`:
+
+1. **Порядок объявлений (7.7):** пользовательская процедура или функция должна быть **объявлена выше по тексту склеенного модуля**, чем её первый вызов. Иначе в рантайме — «Процедура не обнаружена». Порядок задаёт `src/1c-export/manifest.txt` (фрагмент с объявлениями — **раньше** фрагментов с вызовами).
+
+2. **Проверка:** после изменений выполнить `pnpm run build:module` (или `pnpm run build`). При нарушении порядка сборка падает с `check:module-order`.
+
+3. **Нормативный текст:** [platform-1c77/spec.md](../../openspec/changes/universal-export/specs/platform-1c77/spec.md) (требование _Module procedure declaration order_), сборка — [build-and-deploy/spec.md](../../openspec/changes/universal-export/specs/build-and-deploy/spec.md).
