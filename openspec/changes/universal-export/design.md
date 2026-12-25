@@ -59,7 +59,7 @@ Change `universal-export`: greenfield модуль, bootstrap `ert-src/1c-export
 
 ### D6. Документация
 
-Продуктовые и toolchain-требования — delta в change → archive в `openspec/specs/`. `docs/project/*.md` — краткие redirect на соответствующие `openspec/specs/<capability>/spec.md` (после archive — прямые ссылки; до archive — на change specs с пометкой).
+Продуктовые и toolchain-требования — delta в change → archive в `openspec/specs/`. `docs/project/README.md` — только указатель на `openspec/`, без дублирования capability-спек.
 
 ### D7. Журнал работы vs OpenSpec journal
 
@@ -113,7 +113,7 @@ Runtime-лог — отдельный файл на диске (см. `runtime-l
 
 1. Scaffold (текущий шаг): change, tooling, bootstrap `ert-src`, stubs docs.
 2. Apply: фрагменты движка, новая форма в `spec/form/main.yaml`, деплой модуля в `ert-src`.
-3. Archive: sync specs, обновить redirect в `docs/project/`.
+3. Archive: sync specs в `openspec/specs/`.
 4. Rollback: git revert; `unpack:reference` восстанавливает эталонное дерево.
 
 ## Open Questions

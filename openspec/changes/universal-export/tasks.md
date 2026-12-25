@@ -55,4 +55,4 @@
 ## Workflow follow-up
 
 - Archive change `universal-export` после приёмки и синхронизации `openspec/specs/`.
-- Обновить redirect в `docs/project/README.md` на main specs после archive.
+- После archive: нормативные спеки в `openspec/specs/`; `docs/project/README.md` уже указывает на них.

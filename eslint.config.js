@@ -7,13 +7,11 @@ const noDefaultExportRules = {
 		'error',
 		{
 			selector: 'ExportDefaultDeclaration',
-			message:
-				'Не используйте export default в src/. Используйте named export. См. docs/project/tech-stack-frontend.md',
+			message: 'Не используйте export default в src/. Используйте named export.',
 		},
 		{
 			selector: 'ExportNamedDeclaration[specifiers.0.type="ExportDefaultSpecifier"]',
-			message:
-				'Не используйте export { … as default } в src/. Используйте named export. См. docs/project/tech-stack-frontend.md',
+			message: 'Не используйте export { … as default } в src/. Используйте named export.',
 		},
 	],
 };
@@ -25,8 +23,7 @@ const aliasImportRules = {
 			patterns: [
 				{
 					group: ['../*', '../**'],
-					message:
-						'Используйте alias @/ (src/) вместо parent-relative импортов (../). См. docs/project/project-structure.md',
+					message: 'Используйте alias @/ (src/) вместо parent-relative импортов (../).',
 				},
 			],
 		},
