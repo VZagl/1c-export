@@ -12,7 +12,7 @@ context: |
   На apply и после: journal не читать и не обновлять; прогресс реализации только в tasks.md (чекбоксы).
 
   Продукт и toolchain: openspec/specs/ (после archive); активный change — openspec/changes/<имя>/.
-  Индекс для людей: docs/project/README.md (redirect). Код 1С: src/1c-export/fragments; форма: spec/form/main.yaml; GComp-дерево: ert-src/1c-export/; сборка: pnpm run build → dist/1c-export.ert.
+  Указатель для людей: docs/project/README.md → openspec/. Код 1С: src/1c-export/fragments; форма: spec/form/main.yaml; GComp-дерево: ert-src/1c-export/; сборка: pnpm run build → dist/1c-export.ert.
   Путь к GComp — только config/toolchain.json. Приёмка — в базе 1С 7.7.
 
 rules:
