@@ -4,7 +4,7 @@
 
 <a id="git-commit"></a>
 
-**Источники правил:** [git-commit-description.md](../../docs/common/git-commit-description.md#commit-format), `.cursor/rules/git.mdc`, [workflow.md](../../docs/common/workflow.md#commits)
+**Источники правил:** [git-commit-description.md](../../docs/common/git-commit-description.md#workflow-systems-commits), `.cursor/rules/git.mdc`, раздел [«Git и workflow»](../../docs/project/README.md#workflow)
 
 ---
 
@@ -24,23 +24,20 @@
 ### Шаг 2. Сформировать сообщение коммита
 
 1. Проанализируй изменения: что и зачем изменено.
-2. **Определи ветку алгоритма:**
-   - **A — только OpenSpec-планирование:** в staged есть пути под `openspec/changes/<change-id>/` (или редко `openspec/config.yaml`) и **нет** прикладного кода (`src/`, `e2e/`, продуктовые правки вне планирования). Если в одном коммите и `src/`, и OpenSpec — **ветка B** (продуктовый type).
-   - **B — прочее:** прикладной код, тесты, `docs/project/`, `docs/common/`, конфиги фичи и т.д.
-3. **Ветка A:** заголовок `docs(openspec): <описание>` на русском, повелительное наклонение, до 50 символов, если нет фиксированного шаблона ниже. В теле — смысл изменения для change (proposal, specs, design, tasks), **change-id** из пути. Не перечислять файлы без содержания.
-   - Архив change и правки только `openspec/specs/` после merge: `docs(openspec): обновить main specs` или по смыслу diff.
-4. **Ветка B:** заголовок `type(scope): описание` по [git-commit-description.md](../../docs/common/git-commit-description.md#commit-format) (type и scope строчными, описание на русском, повелительное наклонение, до 50 символов).
-5. Добавь тело по [git-commit-description.md → тело коммита](../../docs/common/git-commit-description.md#commit-message-body).
-6. При наличии задачи в трекере — футер: `Closes #123` или `Fixes #123`.
+2. **Определи заголовок** по [git-commit-description.md → Коммиты workflow-систем](../../docs/common/git-commit-description.md#workflow-systems-commits) (порядок п.0–4): прикладной код → `feat`/`fix`/…; только `openspec/**` → `docs(openspec):`; только `memory-bank/**` → `docs(memory-bank):`; иначе `type(scope):` по [формату](../../docs/common/git-commit-description.md#commit-format).
+3. Заголовок `type(scope): описание` — type и scope строчными, описание на русском, повелительное наклонение, до 50 символов. **Исключение:** для `docs(memory-bank):` и `docs(backlog):` заголовок, `{task_id}` и темы тела — строго по разделу [«Коммиты Memory Bank»](../../docs/common/memory-bank-usage.md#memory-bank-commits).
+4. Добавь тело по [git-commit-description.md → тело коммита](../../docs/common/git-commit-description.md#commit-message-body).
+5. При наличии задачи в трекере — футер: `Closes #123` или `Fixes #123`.
 
 ### Шаг 3. Показать сообщение и запросить подтверждение
 
-1. Выполни **самопроверку тела** по [git-commit-description.md → самопроверка](../../docs/common/git-commit-description.md#commit-self-check). При «нет» — переписать тело до показа.
-2. Выведи сообщение в кодовом блоке (без обрамляющих ``` в итоговом тексте).
-3. Спроси: «Выполнить коммит с этим сообщением? Продолжить?»
-4. Дождись явного подтверждения («да», «ок», «выполни», «commit» и т.п.).
-5. Если пользователь просит изменить — внеси правки, покажи обновлённое, снова запроси подтверждение.
-6. Если пользователь отказывается — заверши без коммита.
+1. Для `docs(memory-bank):` выведи блок [«Проверка заголовка»](../../docs/common/memory-bank-usage.md#commit-title-check). При «нет» — собери заголовок заново до показа.
+2. Выполни [самопроверку тела](../../docs/common/git-commit-description.md#commit-self-check). При «нет» — переписать тело до показа.
+3. Выведи сообщение в кодовом блоке (без обрамляющих ``` в итоговом тексте).
+4. Спроси: «Выполнить коммит с этим сообщением? Продолжить?»
+5. Дождись явного подтверждения («да», «ок», «выполни», «commit» и т.п.).
+6. Если пользователь просит изменить — внеси правки, повтори проверки из п.1–2, покажи обновлённое, снова запроси подтверждение.
+7. Если пользователь отказывается — заверши без коммита.
 
 ### Шаг 4. Выполнить коммит (только после подтверждения)
 
@@ -68,6 +65,7 @@
 - **Кодировка:** Не использовать PowerShell `Out-File` или `[System.IO.File]::WriteAllText` для `.git-commit-msg.txt` — только инструмент `Write`.
 - **UTF-8 с BOM:** Файл сообщения — только UTF-8 без BOM.
 - **Смешение задач:** Не формировать коммит со смешением задач без предупреждения и явного выбора пользователя «продолжить как есть».
+- **Шаблоны Memory Bank:** не сокращать, не перефразировать и не подгонять под `git log`; канон — [«Коммиты Memory Bank»](../../docs/common/memory-bank-usage.md#memory-bank-commits).
 - **Тело-инвентаризация:** не строить тело из перечня staged-файлов; канон — [тело коммита](../../docs/common/git-commit-description.md#commit-message-body).
 
 ---
@@ -77,9 +75,9 @@
 - [ ] `git status` и `git diff --staged` выполнены
 - [ ] Staged-файлы присутствуют, diff не пуст
 - [ ] При нарушении принципа «один коммит — одна задача»: предупреждение выведено, варианты предложены, решение пользователя получено
-- [ ] Определена ветка A (только OpenSpec) или B (прочее)
-- [ ] Заголовок сформирован по правилам выбранной ветки
-- [ ] Тело по [git-commit-description.md#commit-message-body](../../docs/common/git-commit-description.md#commit-message-body); [самопроверка](../../docs/common/git-commit-description.md#commit-self-check) пройдена
+- [ ] Заголовок по [workflow-системам](../../docs/common/git-commit-description.md#workflow-systems-commits) или `type(scope):` по [формату](../../docs/common/git-commit-description.md#commit-format)
+- [ ] Для `docs(memory-bank):` фаза определена, [проверка заголовка](../../docs/common/memory-bank-usage.md#commit-title-check) выведена и пройдена
+- [ ] Тело по [git-commit-description.md](../../docs/common/git-commit-description.md#commit-message-body); [самопроверка](../../docs/common/git-commit-description.md#commit-self-check) пройдена
 - [ ] Сообщение выведено в кодовом блоке
 - [ ] Подтверждение пользователя получено
 - [ ] Файл `.git-commit-msg.txt` создан через `Write` (UTF-8 без BOM)
