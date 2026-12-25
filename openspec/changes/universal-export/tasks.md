@@ -36,9 +36,9 @@
 
 ## 4. Модуль: сборка и деплой
 
-- [ ] 4.1 Реализовать фрагменты по слоям (logging, progress, metadata, engine, csv); добавить маркер `// 1c-export:assembled` в `00-header.1s`.
+- [x] 4.1 Реализовать фрагменты по слоям (logging, progress, metadata, engine, csv); добавить маркер `// 1c-export:assembled` в `00-header.1s`.
 - [x] 4.2 Включить копирование модуля из `dist/` в `ert-src` при `build:ert`; проверить `pnpm run build` и синтаксический контроль в 1С.
-- [ ] 4.3 Убрать наследие bootstrap `Uni_print_spr` из `ert-src/1c-export/` (форма УПС заменена в 3.1; удалены `PictureGallery/`, `Таблица.mxl`; обновить `Описание.txt`; при необходимости упростить `Структура.yaml`); проверить `pnpm run build` и что в `.ert` нет поведения УПС.
+- [x] 4.3 Убрать наследие bootstrap `Uni_print_spr` из `ert-src/1c-export/` (форма УПС заменена в 3.1; `Таблица.mxl` нет; обновить `Описание.txt`; `PictureGallery/` **оставить** — пиктограммы отметок в `ТаблицаПолей` (`spec/form/main.yaml` `0x1f000009`); при необходимости упростить `Структура.yaml`); проверить `pnpm run build` и что в `.ert` нет поведения УПС.
 
 ## 5. Runtime-журнал и прогресс
 

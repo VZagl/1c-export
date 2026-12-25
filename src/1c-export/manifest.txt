@@ -1,11 +1,14 @@
 # Порядок склейки модуля 1c-export (один файл на строку)
+# Слои: logging → UI shell → progress → metadata → csv → engine → навигация → события
 00-header.1s
 01-vars.1s
-10-log-debug.1s
+10-logging.1s
 15-form-shell.1s
+11-progress.1s
 17-execution-ui.1s
-20-metadata-spike.1s
+20-metadata-discovery.1s
 21-metadata-fields.1s
-22-export-description.1s
+31-csv.1s
+30-engine.1s
 16-screens.1s
 90-events.1s
