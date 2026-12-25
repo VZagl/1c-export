@@ -1,6 +1,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { formatProcedureOrderErrors } from './lib/check-module-procedure-order.mjs';
+import { formatGcompCharsetIssues, sanitizeGcompModule } from './lib/sanitize-gcomp-module.mjs';
 import { getRepoRoot } from './lib/toolchain.mjs';
 
 const root = getRepoRoot();
@@ -22,12 +23,20 @@ for (const name of files) {
 	parts.push(readFileSync(path, 'utf8').replace(/\r\n/g, '\n'));
 }
 
-const assembled = parts.join('\n');
+let assembled = parts.join('\n');
 const orderError = formatProcedureOrderErrors(assembled, outPath);
 if (orderError) {
 	console.error(orderError);
 	process.exit(1);
 }
+
+const { text: sanitized, issues } = sanitizeGcompModule(assembled);
+const charsetError = formatGcompCharsetIssues('1c-export.МодульФормы.1s', issues);
+if (charsetError) {
+	console.error(charsetError);
+	process.exit(1);
+}
+assembled = sanitized;
 
 mkdirSync(distDir, { recursive: true });
 writeFileSync(outPath, assembled, 'utf8');
