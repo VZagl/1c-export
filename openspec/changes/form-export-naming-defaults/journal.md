@@ -1,6 +1,6 @@
 # Journal
 
-**Фаза:** propose (артефакты готовы)  
+**Фаза:** apply (main specs синхронизированы)  
 **Обновлено:** 2026-12-28
 
 ## Цель
@@ -25,6 +25,6 @@
 
 ## Заметки
 
-Детали поведения — в `specs/` change; после archive — `openspec/specs/`.
+Delta в `openspec/changes/form-export-naming-defaults/specs/`; каноническое поведение — см. `openspec/specs/` (`ui-main-form`, `runtime-log`, `sink-csv`).
 
 **Выгрузка / UI:** кнопка «Прервать» снята; прерывание — Esc/Ctrl+Break; `ВыгрузкаСеансДожатьЕслиОборван()`; журнал прерывания — `ЖурналЗаписатьПрерываниеВыгрузки` (в файл без порога уровня).

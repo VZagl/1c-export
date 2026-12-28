@@ -58,17 +58,27 @@
 - **WHEN** разработчик добавляет фрагмент с новыми процедурами и вызовами
 - **THEN** в `manifest.txt` общие/нижележащие объявления идут **раньше** фрагментов, которые их вызывают (или вызов переносят в более поздний фрагмент)
 
-### Requirement: Assistant language reference hierarchy
+### Requirement: Assistant 1C77 documentation priority
 
-При генерации или правке кода встроенного языка 7.7 ассистент MUST опираться на источники в следующем порядке приоритета:
+При генерации или правке кода встроенного языка 7.7 ассистент MUST опираться на источники в порядке: (1) каталог [`openspec/reference/1c77/`](../../changes/reference/1c77), (2) релевантные capability-спеки OpenSpec продукта, (3) фрагменты [`src/1c-export/fragments/`](../../src/1c-export/fragments) и [`manifest.txt`](../../src/1c-export/manifest.txt).
 
-1. Каталог [`openspec/reference/1c77/`](../../changes/reference/1c77) в репозитории.
-2. Релевантные capability-спеки OpenSpec для продукта (в том числе **platform-1c77**, **metadata-discovery**, **export-engine**).
-3. Существующие фрагменты [`src/1c-export/fragments/`](../../src/1c-export/fragments) и порядок склейки [`manifest.txt`](../../src/1c-export/manifest.txt).
+#### Scenario: Repository sources first
 
-Ассистент MUST NOT использовать Context7, веб-документацию или обучающие материалы **платформы 1С 8.x и новее** как справку по синтаксису и API 7.7.
+- **WHEN** ассистент ищет справку по API или синтаксису 7.7 для этого продукта
+- **THEN** используются перечисленные источники по приоритету, а не внешние сайты как первичная справка
 
-Спорные API человек MUST сверять в **Синтакс-Помощнике** и справке конфигуратора 1С 7.7 на машине разработчика; выжимки переносятся в `openspec/reference/1c77/` без копирования полного CHM в git.
+### Requirement: Assistant excludes platform 8.x references
+
+Ассистент MUST NOT использовать Context7, веб-документацию или обучающие материалы платформы **1С 8.x и новее** как справку по синтаксису и API 7.7.
+
+#### Scenario: No 8.x API as authority
+
+- **WHEN** ассистент подбирает синтаксис встроенного языка для модуля 1c-export
+- **THEN** ориентиры — только 7.7 и репозиторные источники, а не документация платформы 8.x
+
+### Requirement: Disputed 1C77 API verification
+
+Спорные API человек MUST сверять в Синтакс-Помощнике и справке конфигуратора 1С 7.7; выжимки переносят в `openspec/reference/1c77/` без копирования полного CHM в git.
 
 #### Scenario: New global method in module
 
