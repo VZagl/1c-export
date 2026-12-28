@@ -1,0 +1,32 @@
+{
+	"name": "1c-export",
+	"private": true,
+	"type": "module",
+	"scripts": {
+		"preinstall": "npx only-allow pnpm",
+		"prepare": "husky",
+		"verify:fast": "pnpm lint && pnpm build",
+		"build:form": "node tools/build-form.mjs",
+		"build:module": "node tools/build-module.mjs",
+		"build:ert": "node tools/build-ert.mjs",
+		"build": "pnpm run build:form && pnpm run build:module && pnpm run build:ert",
+		"lint": "eslint .",
+		"format": "prettier --write .",
+		"unpack:reference": "node tools/unpack-reference.mjs"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.15.0",
+		"globals": "^17.14.0",
+		"husky": "^9.1.7",
+		"lint-staged": "^17.6.3",
+		"prettier": "^3.10.2",
+		"prettier-plugin-css-order": "^2.2.0",
+		"prettier-plugin-organize-attributes": "^1.0.0",
+		"prettier-plugin-organize-imports": "^4.3.0"
+	},
+	"lint-staged": {
+		"*.{ts,tsx,js,jsx,mjs,cjs}": "eslint --fix",
+		"*": "prettier --write --ignore-unknown"
+	}
+}

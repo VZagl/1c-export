@@ -1,6 +1,7 @@
 # 1c-export
 
-Исходники **внешней обработки или отчёта** для **1С:Предприятие 7.7**: текст модуля в каталоге [`src/`](src/), перенос в файл `.ERT` в конфигураторе — **вручную** (копирование из редактора).
+Универсальная **внешняя обработка** выгрузки данных для **1С:Предприятие 7.7**.
 
-- Подробности для разработки и для ИИ: [`docs/project/README.md`](docs/project/README.md)
-- Кодировка исходников: **Windows-1251**; перенос в 1С: [`docs/project/ert-workflow.md`](docs/project/ert-workflow.md)
+- Требования и дизайн: [docs/project/README.md](docs/project/README.md) → OpenSpec change `universal-export`
+- Сборка: `pnpm run build` → `dist/1c-export.ert`
+- Путь GComp (единственное место): [config/toolchain.json](config/toolchain.json)
