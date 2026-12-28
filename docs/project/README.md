@@ -10,8 +10,9 @@
 
 Нормативные требования продукта и toolchain — **OpenSpec** в каталоге [`openspec/`](../../openspec/) (единственный источник правды).
 
-- **Активный change:** [`openspec/changes/universal-export/`](../../openspec/changes/universal-export/) — `proposal.md`, `specs/`, `design.md`, `tasks.md`.
-- **После archive:** [`openspec/specs/`](../../openspec/specs/).
+- **Change в работе:** [`openspec/changes/<change-id>/`](../../openspec/changes/) — `proposal.md`, `specs/`, `design.md`, `tasks.md`.
+- **Архив change:** [`openspec/changes/archive/`](../../openspec/changes/archive/).
+- **Нормативные спеки:** [`openspec/specs/`](../../openspec/specs/).
 - **Контекст для планирования:** [`openspec/config.yaml`](../../openspec/config.yaml).
 
 Перед правками модуля читать релевантные спеки.
@@ -89,8 +90,10 @@
 1. **План:** артефакты в `openspec/changes/<change-id>/`.
 2. **Ветка** `{prefix}/<change-id>` от `develop` — до первого коммита плана, командой `/git-feature-branch`. `prefix`: `feat` (по умолчанию), `fix` или `chore`.
 3. **Реализация** по `tasks.md` — `/ops-apply-openspec`; коммиты — `/git-commit`.
-4. **Завершение:** `openspec validate` и `openspec archive <change-id>`.
-5. **Merge** — `/git-merge-to`: feature → `develop`, затем `develop` → `main`.
+4. **Sync спек:** перенос delta → [`openspec/specs/`](../../openspec/specs/) — см. [`openspec/archive-sync.md`](../../openspec/archive-sync.md): skill **`/openspec-sync-specs`** (intelligent merge, как в OpenSpec workflow) или CLI проекта **`node tools/sync-delta-to-main.mjs --change <change-id>`** (ADDED-only + пересчёт `../` в ссылках). Отдельный sync можно **пропустить**, если сразу идёте на шаг 6 через `openspec archive` / **`/openspec-archive-change`** (они обновляют main specs при archive).
+5. **Валидация:** `openspec validate --specs` (обязательно **до коммита** `openspec/specs/`, в т.ч. после sync на шаге 4 или 6); при ошибках править main spec (и delta change, если sync повторяется).
+6. **Archive change:** `openspec archive <change-id>` или skill **`/openspec-archive-change`** (перенос в [`openspec/changes/archive/`](../../openspec/changes/archive/)).
+7. **Merge** — `/git-merge-to`: feature → `develop`, затем `develop` → `main`.
 
 Скрипт создания feature-ветки **не используется**; ветка создаётся командами `git` напрямую.
 
