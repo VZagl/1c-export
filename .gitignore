@@ -52,3 +52,7 @@ temp/
 # GComp backups
 *.ert.bak_*
 
+# Производные GComp (источники: spec/form/main.yaml, src/1c-export/ → pnpm run build)
+ert-src/1c-export/Форма.yaml
+ert-src/1c-export/МодульФормы.1s
+
