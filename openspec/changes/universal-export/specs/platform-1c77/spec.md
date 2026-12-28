@@ -57,3 +57,38 @@
 
 - **WHEN** разработчик добавляет фрагмент с новыми процедурами и вызовами
 - **THEN** в `manifest.txt` общие/нижележащие объявления идут **раньше** фрагментов, которые их вызывают (или вызов переносят в более поздний фрагмент)
+
+### Requirement: Assistant language reference hierarchy
+
+При генерации или правке кода встроенного языка 7.7 ассистент MUST опираться на источники в следующем порядке приоритета:
+
+1. Каталог [`openspec/reference/1c77/`](../../../../reference/1c77/) в репозитории.
+2. Релевантные capability-спеки OpenSpec для продукта (в том числе **platform-1c77**, **metadata-discovery**, **export-engine**).
+3. Существующие фрагменты [`src/1c-export/fragments/`](../../../../../src/1c-export/fragments/) и порядок склейки [`manifest.txt`](../../../../../src/1c-export/manifest.txt).
+
+Ассистент MUST NOT использовать Context7, веб-документацию или обучающие материалы **платформы 1С 8.x и новее** как справку по синтаксису и API 7.7.
+
+Спорные API человек MUST сверять в **Синтакс-Помощнике** и справке конфигуратора 1С 7.7 на машине разработчика; выжимки переносятся в `openspec/reference/1c77/` без копирования полного CHM в git.
+
+#### Scenario: New global method in module
+
+- **WHEN** ассистент добавляет вызов глобального объекта или встроенной функции, которых нет в `openspec/reference/1c77/global-objects-inventory.md` и нет в фрагментах репозитория
+- **THEN** перед коммитом inventory или профильный файл в `openspec/reference/1c77/` MUST быть дополнен с пометкой о проверке в Синтакс-Помощнике 7.7, либо код MUST использовать уже задокументированную альтернативу
+
+### Requirement: Reserved identifiers
+
+Имена пользовательских процедур, функций и переменных (`Перем`) MUST NOT совпадать со **зарезервированными словами** встроенного языка 7.7 из файла [`openspec/reference/1c77/reserved-keywords.md`](../../../../reference/1c77/reserved-keywords.md). Файл MUST существовать в репозитории и поддерживаться при расхождении со справкой платформы.
+
+#### Scenario: New procedure name
+
+- **WHEN** в модуле объявляют процедуру с именем из списка зарезервированных слов
+- **THEN** такое имя недопустимо; выбирают другое имя или сверяют список с Синтакс-Помощником и обновляют `reserved-keywords.md`
+
+### Requirement: Verified global API in repository
+
+Репозиторий MUST содержать актуальный перечень глобальных объектов и встроенных функций, уже используемых в модуле 1c-export, в [`openspec/reference/1c77/global-objects-inventory.md`](../../../../reference/1c77/global-objects-inventory.md). Новые глобальные вызовы в `src/1c-export/fragments/` MUST появляться только вместе с записью в inventory (или в профильном файле `openspec/reference/1c77/`, на который inventory ссылается).
+
+#### Scenario: Commit with new CreateObject type
+
+- **WHEN** в фрагменте появляется новый аргумент `СоздатьОбъект("…")`, отсутствующий в inventory
+- **THEN** в том же изменении обновляют `global-objects-inventory.md` или связанный профиль API после проверки в 7.7
