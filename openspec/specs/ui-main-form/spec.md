@@ -13,7 +13,7 @@
 #### Scenario: Change form layout in repo
 
 - **WHEN** добавляется новый элемент UI
-- **THEN** сначала обновляют `spec/form/main.yaml` и спеки, затем выполняют `pnpm run build:form`
+- **THEN** сначала обновляют `spec/form/main.yaml` и спеки, затем выполняют `pnpm run build`
 
 ### Requirement: UI shell iteration
 

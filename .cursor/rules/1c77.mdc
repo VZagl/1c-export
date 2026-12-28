@@ -1,0 +1,29 @@
+---
+description: 1С 7.7 — модуль формы, spec/form, сборка до dist/1c-export.ert
+globs: src/1c-export/**,spec/form/**,tools/**,ert-src/**
+alwaysApply: false
+---
+
+## Сборка
+
+После правок формы (`spec/form/`), модуля (`src/1c-export/`), скриптов (`tools/`) или `ert-src/`:
+
+1. Выполнить **`pnpm run build`** — форма → `ert-src`, модуль → `dist/`, **`dist/1c-export.ert`**.
+2. Не ограничиваться `pnpm run build:form` или `build:module`: без `build:ert` файл `.ert` в `dist/` не обновляется.
+3. При сомнении — `pnpm run verify:fast` (lint + полный `build`).
+
+Указатель: [docs/project/README.md → Сборка](../../docs/project/README.md#build). Нормативно: [build-and-deploy/spec.md](../../openspec/specs/build-and-deploy/spec.md).
+
+## Модуль формы
+
+При правках `src/1c-export/fragments/` и `manifest.txt`:
+
+1. **Порядок объявлений (7.7):** пользовательская процедура или функция должна быть **объявлена выше по тексту склеенного модуля**, чем её первый вызов. Иначе в рантайме — «Процедура не обнаружена». Порядок задаёт `src/1c-export/manifest.txt` (фрагмент с объявлениями — **раньше** фрагментов с вызовами).
+
+2. **Проверка:** тот же **`pnpm run build`**; при нарушении порядка `build:module` падает с `check:module-order`.
+
+3. **Нормативный текст:** [platform-1c77/spec.md](../../openspec/specs/platform-1c77/spec.md) (требование _Module procedure declaration order_).
+
+## Справка по языку 7.7
+
+Перед новым глобальным API или встроенной функцией — [openspec/reference/1c77/](../../openspec/reference/1c77/) (inventory, `reserved-keywords.md`, `metadata-api.md`) и поиск по `src/1c-export/fragments/`. **Context7 и документация 8.x запрещены.** Если вызова нет в inventory — не выдумывать; проверить в Синтакс-Помощнике 7.7 и дополнить `global-objects-inventory.md`.
