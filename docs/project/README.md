@@ -53,6 +53,7 @@
 <a id="build"></a>
 
 - `pnpm run build` — форма, модуль (`dist/`), `dist/1c-export.ert`.
+- **После правок** в `spec/form/`, `src/1c-export/`, `tools/` сборки или `ert-src/` ассистент MUST выполнить **`pnpm run build`** (полная цепочка до `dist/1c-export.ert`). Отдельно `build:form` / `build:module` / `build:ert` — только для отладки скриптов, не как финальный шаг после изменений продукта.
 - **Быстрая проверка:** `pnpm run verify:fast` (`lint` + `build`).
 - Путь GComp: [`config/toolchain.json`](../../config/toolchain.json).
 
